@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>억지 설득기 · AI 훈수 차단소</title>
+<meta name="description" content="진지한 개소리 48개에 1·2·3으로 받아치는 무료 웹 장난감. 광고 없음, 로그인 없음, 오프라인 동작.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iMTIiIGZpbGw9IiNmZmQ0NDciIHN0cm9rZT0iIzFjMWExNyIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGxpbmUgeDE9IjMyIiB5MT0iMTIiIHgyPSIzMiIgeTI9IjYiIHN0cm9rZT0iIzFjMWExNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjUiIHI9IjMuNSIgZmlsbD0iI2ZmZmRmNiIgc3Ryb2tlPSIjMWMxYTE3IiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIyMiIgY3k9IjMyIiByPSI0IiBmaWxsPSIjMWMxYTE3Ii8+PGNpcmNsZSBjeD0iNDIiIGN5PSIzMiIgcj0iNCIgZmlsbD0iIzFjMWExNyIvPjxwYXRoIGQ9Ik0yMCA0NiBRMzIgNTQgNDQgNDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFjMWExNyIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar" id="header">
+    <div class="brand">
+      <span class="brand-title">억지 설득기</span>
+      <span class="brand-sub">AI 훈수 차단소</span>
+    </div>
+
+    <div class="gauge-block">
+      <div class="gauge-head">
+        <span class="gauge-label">억지 게이지</span>
+        <span class="gauge-value" id="gaugeText">0%</span>
+      </div>
+      <div class="gauge-bar" id="gaugeBar" role="progressbar" aria-label="억지 게이지" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="gauge-fill" id="gaugeFill"></div>
+        <span class="gain-pop" id="gainPop" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat" title="훈수 방어 횟수"><span class="stat-label">훈수 방어</span><span class="stat-value" id="defenseCount">0</span><span class="stat-unit">회</span></div>
+      <button type="button" class="toggle" id="btnChat" aria-pressed="false" title="채팅 투표 타이머 (단축키 C)"><span class="toggle-dot" aria-hidden="true"></span>채팅 모드</button>
+      <button type="button" class="toggle" id="btnSound" aria-pressed="true" title="소리 켜기/끄기 (단축키 M)"><span class="toggle-dot" aria-hidden="true"></span><span>소리</span><span id="soundLabel">켬</span></button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <section class="mascot-col" aria-label="AI 훈수꾼">
+      <div class="mascot-id">
+        <div class="mascot-wrap" id="mascotWrap" data-face="smug">
+          <svg viewBox="0 0 200 200" role="img" aria-label="AI 훈수꾼 낙서 캐릭터">
+            <line x1="100" y1="36" x2="100" y2="16" stroke="#1c1a17" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="100" cy="12" r="7" fill="#ffd447" stroke="#1c1a17" stroke-width="5"/>
+            <line x1="46" y1="94" x2="28" y2="94" stroke="#1c1a17" stroke-width="6" stroke-linecap="round"/>
+            <line x1="154" y1="94" x2="172" y2="94" stroke="#1c1a17" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="25" cy="94" r="5" fill="#ffd447" stroke="#1c1a17" stroke-width="4"/>
+            <circle cx="175" cy="94" r="5" fill="#ffd447" stroke="#1c1a17" stroke-width="4"/>
+            <path d="M44 64 Q42 36 70 32 Q100 26 130 32 Q158 36 156 64 L154 132 Q154 160 126 164 Q100 170 74 164 Q46 160 46 132 Z" fill="#fffdf6" stroke="#1c1a17" stroke-width="6" stroke-linejoin="round"/>
+            <ellipse cx="66" cy="136" rx="11" ry="7" fill="#e0352b" opacity="0.22"/>
+            <ellipse cx="134" cy="136" rx="11" ry="7" fill="#e0352b" opacity="0.22"/>
+
+            <g class="face face-smug">
+              <ellipse cx="78" cy="96" rx="6.5" ry="7.5" fill="#1c1a17"/>
+              <ellipse cx="122" cy="96" rx="6.5" ry="7.5" fill="#1c1a17"/>
+              <path d="M65 87 Q78 81 91 87" fill="none" stroke="#1c1a17" stroke-width="5" stroke-linecap="round"/>
+              <path d="M109 87 Q122 81 135 87" fill="none" stroke="#1c1a17" stroke-width="5" stroke-linecap="round"/>
+              <path d="M74 122 Q100 138 124 116" fill="none" stroke="#1c1a17" stroke-width="6" stroke-linecap="round"/>
+              <path d="M124 116 Q133 112 131 123" fill="none" stroke="#1c1a17" stroke-width="5" stroke-linecap="round"/>
+            </g>
+
+            <g class="face face-shocked">
+              <ellipse cx="78" cy="94" rx="10" ry="13" fill="#ffffff" stroke="#1c1a17" stroke-width="5"/>
+              <ellipse cx="122" cy="94" rx="10" ry="13" fill="#ffffff" stroke="#1c1a17" stroke-width="5"/>
+              <circle cx="78" cy="95" r="3.6" fill="#1c1a17"/>
+              <circle cx="122" cy="95" r="3.6" fill="#1c1a17"/>
+              <ellipse cx="100" cy="132" rx="11" ry="14" fill="#1c1a17"/>
+              <path d="M150 60 Q157 73 148 80 Q140 73 150 60 Z" fill="#7fc4ff" stroke="#1c1a17" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M44 74 L52 82 M52 74 L44 82" stroke="#1c1a17" stroke-width="4" stroke-linecap="round"/>
+            </g>
+
+            <g class="face face-nodding">
+              <path d="M66 98 Q78 84 90 98" fill="none" stroke="#1c1a17" stroke-width="6" stroke-linecap="round"/>
+              <path d="M110 98 Q122 84 134 98" fill="none" stroke="#1c1a17" stroke-width="6" stroke-linecap="round"/>
+              <path d="M80 122 Q100 142 120 122" fill="none" stroke="#1c1a17" stroke-width="6" stroke-linecap="round"/>
+              <path d="M32 58 Q25 70 32 82" fill="none" stroke="#1c1a17" stroke-width="4" stroke-linecap="round"/>
+              <path d="M168 58 Q175 70 168 82" fill="none" stroke="#1c1a17" stroke-width="4" stroke-linecap="round"/>
+            </g>
+
+            <g class="face face-furious">
+              <path d="M64 84 L92 96 M136 84 L108 96" fill="none" stroke="#1c1a17" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="80" cy="100" r="5" fill="#1c1a17"/>
+              <circle cx="120" cy="100" r="5" fill="#1c1a17"/>
+              <path d="M72 130 L82 121 L92 132 L100 121 L108 132 L118 121 L128 130" fill="none" stroke="#1c1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M144 44 L155 55 M155 44 L144 55 M138 50 L161 49" stroke="#e0352b" stroke-width="5" stroke-linecap="round"/>
+            </g>
+
+            <g class="face face-broken">
+              <path d="M66 86 L90 108 M90 86 L66 108 M110 86 L134 108 M134 86 L110 108" fill="none" stroke="#1c1a17" stroke-width="6" stroke-linecap="round"/>
+              <path d="M74 130 Q84 120 94 130 T114 130 T134 130" fill="none" stroke="#1c1a17" stroke-width="6" stroke-linecap="round"/>
+              <path d="M128 36 L120 54 L132 64 L124 82" fill="none" stroke="#1c1a17" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="mascot-name">AI 훈수꾼 <span class="mascot-tag">빵애</span></div>
+      </div>
+
+      <div class="bubble is-opening" id="speechBubble" aria-live="polite">
+        <span class="bubble-label" id="retortTag">출근 준비</span>
+        <p class="bubble-text" id="retortText">어서 와요, 횐님. 오늘의 억지 개소리 48개 준비했습니다. 세 가지 중에 골라서 받아쳐 보세요.</p>
+      </div>
+
+      <aside class="chat-panel" id="chatPanel" data-state="idle" hidden aria-label="채팅 투표 타이머">
+        <div class="chat-head"><span>채팅 투표 <b>10초</b></span><span class="chat-state" id="chatStatus">대기 중</span></div>
+        <ol class="chat-opts" id="chatOpts">
+          <li><b>1</b> 정석</li>
+          <li><b>2</b> 빡침 직구</li>
+          <li><b>3</b> 초월 평정</li>
+        </ol>
+        <div class="chat-clock"><span id="chatTimer" data-state="idle" aria-live="off">10</span><small>초</small></div>
+        <div class="chat-bar"><div id="chatBar"></div></div>
+        <button type="button" class="btn-chat-start" id="btnPollStart">투표 시작</button>
+      </aside>
+    </section>
+
+    <section class="play-col" aria-label="오늘의 억지">
+      <div class="round-line"><span id="roundLabel">라운드 01</span><span class="dot">·</span><span id="dilemmaTag">일상 억지</span></div>
+
+      <article class="dilemma-card" id="dilemmaCard" aria-live="polite">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <p class="dilemma-text" id="dilemmaText">불러오는 중…</p>
+      </article>
+
+      <div class="choices" id="choices">
+        <button type="button" class="choice-btn choice-normal" data-choice="normal" id="choice-normal">
+          <span class="choice-num" aria-hidden="true">1</span>
+          <span class="choice-body"><span class="choice-title">정석대로 말한다</span><span class="choice-sub">평범하고 논리적으로</span></span>
+          <span class="choice-key" aria-hidden="true">1</span>
+        </button>
+        <button type="button" class="choice-btn choice-aggressive" data-choice="aggressive" id="choice-aggressive">
+          <span class="choice-num" aria-hidden="true">2</span>
+          <span class="choice-body"><span class="choice-title">빡쳐서 직구 던진다</span><span class="choice-sub">화를 참지 못하고</span></span>
+          <span class="choice-key" aria-hidden="true">2</span>
+        </button>
+        <button type="button" class="choice-btn choice-calm" data-choice="calm" id="choice-calm">
+          <span class="choice-num" aria-hidden="true">3</span>
+          <span class="choice-body"><span class="choice-title">초월해서 받아친다</span><span class="choice-sub">이미 마음을 비운 상태</span></span>
+          <span class="choice-key" aria-hidden="true">3</span>
+        </button>
+      </div>
+
+      <div class="next-slot">
+        <p class="round-hint" id="roundHint">1·2·3 키로도 고를 수 있어요 · 들어오자마자 바로 플레이</p>
+        <button type="button" class="btn-next" id="btnNext" hidden>다음 훈수 듣기 ▶</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">팬메이드 오리지널 패러디 게임 · 광고 없음 · 데이터 수집 없음 · 특정 인물과 공식 제휴 없음</footer>
+</div>
+
+<div class="stamp-overlay" id="stampOverlay" hidden aria-hidden="true">
+  <div class="stamp-flash" id="stampFlash"></div>
+  <div class="gold-stamp" id="goldStamp">
+    <span class="gold-main">억지 판결 확정</span>
+    <span class="gold-sub">오늘 방송 종료 승인</span>
+  </div>
+</div>
+
+<section class="verdict" id="verdictScreen" hidden aria-labelledby="verdictHeadline">
+  <div class="verdict-inner">
+    <div class="verdict-card-col">
+      <canvas id="verdictCard" width="1080" height="1350" aria-label="오늘의 억지 판결문 카드"></canvas>
+    </div>
+    <div class="verdict-info">
+      <p class="verdict-kicker">억지 게이지 100% 달성</p>
+      <h2 class="verdict-headline" id="verdictHeadline">오늘 방송 종료 승인</h2>
+      <div class="verdict-rank"><span class="verdict-rank-label">오늘의 칭호</span><strong id="verdictRank">—</strong></div>
+      <dl class="verdict-stats">
+        <div><dt>억지 게이지</dt><dd id="verdictGauge">100%</dd></div>
+        <div><dt>훈수 방어</dt><dd id="verdictRounds">0회</dd></div>
+        <div><dt>판정 시각</dt><dd id="verdictDate">—</dd></div>
+      </dl>
+      <blockquote class="verdict-quote">
+        <span class="verdict-quote-label">오늘의 억지 명언</span>
+        <p id="verdictQuote">—</p>
+        <footer id="verdictQuoteSrc">— AI 훈수꾼</footer>
+      </blockquote>
+      <div class="verdict-actions">
+        <button type="button" class="btn primary" id="btnDownload">판결문 PNG 저장</button>
+        <button type="button" class="btn" id="btnCopy">공유 문구 복사</button>
+        <button type="button" class="btn ghost" id="btnRestart">다시 하기</button>
+      </div>
+      <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/card.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
